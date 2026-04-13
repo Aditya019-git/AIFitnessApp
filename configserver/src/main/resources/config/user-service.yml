@@ -3,9 +3,9 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/fitness_user_db
+    url: jdbc:postgresql://localhost:5432/fitness_user_compare_20260402
     username: postgres
-    password: admin@123
+    password: root
   jpa:
     hibernate:
       ddl-auto: update

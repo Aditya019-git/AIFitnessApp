@@ -2,16 +2,22 @@ import { Box, Button, Typography } from "@mui/material";
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "react-oauth2-code-pkce";
 import { useDispatch } from "react-redux";
-import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from "react-router";
+import { BrowserRouter as Router, Navigate, Route, Routes } from "react-router";
 import { setCredentials } from "./store/authSlice";
 import ActivityForm from "./components/ActivityForm";
 import ActivityList from "./components/ActivityList";
 import ActivityDetail from "./components/ActivityDetail";
 
 const ActvitiesPage = () => {
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+
+  const handleActivityAdded = () => {
+    setRefreshTrigger((prev) => prev + 1);
+  };
+
   return (<Box sx={{ p: 2, border: '1px dashed grey' }}>
-    <ActivityForm onActivitiesAdded = {() => window.location.reload()} />
-    <ActivityList />
+    <ActivityForm onActivityAdded={handleActivityAdded} />
+    <ActivityList refreshTrigger={refreshTrigger} />
   </Box>);
 }
 

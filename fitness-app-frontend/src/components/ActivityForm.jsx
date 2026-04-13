@@ -14,8 +14,15 @@ const ActivityForm = ({ onActivityAdded }) => {
         e.preventDefault();
         try {
             await addActivity(activity);
-            onActivityAdded();
-            setActivity({ type: "RUNNING", duration: '', caloriesBurned: ''});
+            if (onActivityAdded) {
+                onActivityAdded();
+            }
+            setActivity({
+                type: "RUNNING",
+                duration: '',
+                caloriesBurned: '',
+                additionalMetrics: {}
+            });
         } catch (error) {
             console.error(error);
         }

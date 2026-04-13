@@ -4,8 +4,8 @@ server:
 spring:
   data:
     mongodb:
-      uri: mongodb://localhost:27017/fitnessrecommendation
-      database: fitnessrecommendation
+      uri: mongodb://localhost:27017/fitness_recommendation_compare_20260402
+      database: fitness_recommendation_compare_20260402
   rabbitmq:
     host: localhost
     port: 5672
@@ -30,5 +30,5 @@ rabbitmq:
 
 gemini:
   api:
-    url: ${GEMINI_API_URL}
+    url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
     key: ${GEMINI_API_KEY}
